@@ -10,11 +10,20 @@
   <name>DevOps-Practices-Test</name>
   <url>https://gitlab.univ-lille.fr/dal/devops-practices-test</url>
   <scm>
-    <connection>scm:git:git@gitlab-ssh.univ-lille.fr:dal/devops-practices-test.git</connection>
-    <developerConnection>scm:git:git@gitlab-ssh.univ-lille.fr:dal/devops-practices-test.git</developerConnection>
+    <connection>scm:git:https://gitlab.univ-lille.fr/dal/devops-practices-test.git</connection>
+    <developerConnection>scm:git:https://gitlab.univ-lille.fr/dal/devops-practices-test.git</developerConnection>
     <tag>HEAD</tag>
   </scm>
-
+  <distributionManagement>
+    <repository>
+      <id>gitlab-maven</id>
+      <url>${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/maven</url>
+    </repository>
+    <snapshotRepository>
+      <id>gitlab-maven</id>
+      <url>${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/maven</url>
+    </snapshotRepository>
+  </distributionManagement>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
