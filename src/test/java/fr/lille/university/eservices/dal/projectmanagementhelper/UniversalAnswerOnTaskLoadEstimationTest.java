@@ -1,4 +1,4 @@
-package fr.lille.university.eservices.dal.devopspractices;
+package fr.lille.university.eservices.dal.projectmanagementhelper;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

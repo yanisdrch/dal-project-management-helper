@@ -3,11 +3,11 @@
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>fr.lille.university.eservices.dal</groupId>
-  <artifactId>DevOps-Practices-Test</artifactId>
+  <artifactId>project-management-helper</artifactId>
   <version>1.0-SNAPSHOT</version>
   <packaging>jar</packaging>
 
-  <name>DevOps-Practices-Test</name>
+  <name>Project-Management-Helper</name>
   <url>https://gitlab.univ-lille.fr/dal/devops-practices-test</url>
   <scm>
     <connection>scm:git:https://gitlab.univ-lille.fr/dal/devops-practices-test.git</connection>
