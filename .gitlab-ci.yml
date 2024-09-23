@@ -1,0 +1,35 @@
+stages:
+  - build
+  - test
+  - release
+
+variables:
+  MAVEN_CLI_OPTS: "--batch-mode"
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+
+cache:
+  paths:
+    - .m2/repository
+
+before_script:
+  - apt-get update && apt-get install -y openjdk-21-jdk maven
+  - export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+  - export PATH=$JAVA_HOME/bin:$PATH
+  - mvn $MAVEN_CLI_OPTS dependency:go-offline
+
+build:
+  stage: build
+  script:
+    - mvn $MAVEN_CLI_OPTS clean compile
+
+test:
+  stage: test
+  script:
+    - mvn $MAVEN_CLI_OPTS test
+
+release:
+  stage: release
+  script:
+    - mvn $MAVEN_CLI_OPTS release:prepare release:perform
+  only:
+    - main
