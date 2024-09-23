@@ -29,6 +29,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.source>21</maven.compiler.source>
     <maven.compiler.target>21</maven.compiler.target>
+    <maven.compiler.plugin.version>3.10.1</maven.compiler.plugin.version>
     <!-- Dependencies version properties -->
     <junit.jupiter.version>5.10.0</junit.jupiter.version>
     <assertj-core.version>3.24.2</assertj-core.version>

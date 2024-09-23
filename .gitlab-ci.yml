@@ -17,7 +17,7 @@ before_script:
   - export PATH=$JAVA_HOME/bin:$PATH
   - mvn $MAVEN_CLI_OPTS dependency:go-offline
 
-build:Zx²
+build:
   stage: build
   script:
     - mvn $MAVEN_CLI_OPTS clean compile
