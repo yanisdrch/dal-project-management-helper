@@ -4,33 +4,34 @@ stages:
   - release
 
 variables:
-  MAVEN_CLI_OPTS: "--batch-mode"
-  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
-
+  MAVEN_CLI_OPTS: "-s ci_settings.xml --batch-mode"
+  MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
 
 cache:
   paths:
     - .m2/repository
 
-before_script:
-  - apt-get update && apt-get install -y openjdk-21-jdk maven
-  - export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
-  - export PATH=$JAVA_HOME/bin:$PATH
-  - mvn $MAVEN_CLI_OPTS dependency:go-offline
-
 build:
+  image: maven:3-eclipse-temurin-21-alpine
   stage: build
   script:
     - mvn $MAVEN_CLI_OPTS clean compile
 
 test:
+  image: maven:3-eclipse-temurin-21-alpine
   stage: test
   script:
     - mvn $MAVEN_CLI_OPTS test
 
-release:
+maven_release:
+  image: maven:3-eclipse-temurin-21-alpine
   stage: release
+  before_script:
+    - apk update && apk add git
+    - git config --global user.email "noreply@gitlab.univ-lille.fr"
+    - git config --global user.name "GitLab CI"
+    - git checkout $CI_COMMIT_REF_NAME && git pull --rebase
   script:
-    - mvn $MAVEN_CLI_OPTS release:prepare release:perform
+    - mvn $MAVEN_CLI_OPTS release:prepare release:perform -Darguments="-DskipTests"
   only:
     - main
