@@ -16,12 +16,22 @@ build:
   stage: build
   script:
     - mvn $MAVEN_CLI_OPTS clean compile
+  cache:
+    key: ${CI_COMMIT_REF_SLUG}
+    paths:
+      - .m2/repository
+      - target/
 
 test:
   image: maven:3-eclipse-temurin-21-alpine
   stage: test
   script:
     - mvn $MAVEN_CLI_OPTS test
+  cache:
+    key: ${CI_COMMIT_REF_SLUG}
+    paths:
+      - .m2/repository
+      - target/
 
 maven_release:
   image: maven:3-eclipse-temurin-21-alpine
@@ -35,6 +45,11 @@ maven_release:
     - git reset --hard origin/$CI_COMMIT_REF_NAME
   script:
     - mvn $MAVEN_CLI_OPTS release:prepare release:perform -Darguments="-DskipTests" -B
-  only:
-    - main
-    
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main" && $CI_COMMIT_MESSAGE !~ /^Merge branch.*/'
+      when: manual
+    - when: never
+  cache:
+    key: ${CI_COMMIT_REF_SLUG}
+    paths:
+      - .m2/repository
