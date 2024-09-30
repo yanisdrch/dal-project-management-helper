@@ -37,3 +37,4 @@ maven_release:
     - mvn $MAVEN_CLI_OPTS release:prepare release:perform -Darguments="-DskipTests" -B
   only:
     - main
+    
