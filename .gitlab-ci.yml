@@ -13,8 +13,8 @@ cache:
     - .m2/repository
 
 before_script:
-  - apt-get update && apt-get install -y openjdk-17-jdk maven
-  - export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+  - apt-get update && apt-get install -y openjdk-21-jdk maven
+  - export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
   - export PATH=$JAVA_HOME/bin:$PATH
   - mvn $MAVEN_CLI_OPTS dependency:go-offline
 
