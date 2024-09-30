@@ -30,8 +30,10 @@ maven_release:
     - apk update && apk add git
     - git config --global user.email "noreply@gitlab.univ-lille.fr"
     - git config --global user.name "GitLab CI"
-    - git checkout $CI_COMMIT_REF_NAME && git pull --rebase
+    - git fetch --all
+    - git checkout $CI_COMMIT_REF_NAME
+    - git reset --hard origin/$CI_COMMIT_REF_NAME
   script:
-    - mvn $MAVEN_CLI_OPTS release:prepare release:perform -Darguments="-DskipTests"
+    - mvn $MAVEN_CLI_OPTS release:prepare release:perform -Darguments="-DskipTests" -B
   only:
     - main
