@@ -3,7 +3,7 @@
 
   <groupId>fr.lille.university.eservices.dal</groupId>
   <artifactId>project-management-helper</artifactId>
-  <version>1.38-SNAPSHOT</version>
+  <version>1.96-SNAPSHOT</version>
   <packaging>jar</packaging>
 
   <name>Project-Management-Helper</name>
