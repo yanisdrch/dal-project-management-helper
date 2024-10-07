@@ -11,6 +11,7 @@ cache:
   paths:
     - .m2/repository
 
+
 build:
   image: maven:3-eclipse-temurin-21-alpine
   stage: build
